@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korps Wasit Bola Voli Banyumas</title>
+<meta property="og:title" content="Korps Wasit Bola Voli Banyumas">
+<meta property="og:description" content="Membangun Perwasitan Bola Voli yang Profesional, Jujur, dan Berintegritas.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=1200">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#161616;color:#fff;padding-bottom:76px}
+header{background:#050505;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{display:flex;gap:10px;align-items:center;line-height:1.15}.bola{font-size:38px}
+.logo b{font-size:16px}.logo b span{color:#ff7a00;display:block}.logo small{color:#ccc;font-size:12px}
+nav a{color:#fff;text-decoration:none;font-weight:bold;margin-left:18px;padding-bottom:6px}
+nav a.aktif{border-bottom:3px solid #ff7a00}
+.hero{background:linear-gradient(100deg,rgba(3,20,40,.96) 45%,rgba(3,20,40,.35)),url('https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=1200') center/cover;padding:42px 20px 30px}
+.hero h1{font-size:48px;font-style:italic;line-height:1.05}.hero h1 span{color:#ff7a00}
+.garis{width:64px;height:5px;background:#ff7a00;margin:14px 0}
+.hero p{font-size:18px;line-height:1.45;max-width:520px}
+.cari{display:flex;gap:10px;margin-top:26px;max-width:760px}
+.cari input{flex:1;min-width:0;background:#050505;color:#fff;border:1px solid #555;border-radius:12px;padding:16px;font-size:16px}
+.cari button{background:#ff7a00;color:#111;border:0;border-radius:12px;padding:16px 20px;font-weight:bold;font-size:16px;cursor:pointer;white-space:nowrap}
+.info{text-align:center;color:#eee;margin:16px 0}
+.ringkas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:760px;margin:6px 0 4px}
+.ringkas div{background:rgba(30,41,59,.92);border:1px solid #475569;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer}
+.ringkas div:first-child{background:#f97316;border-color:#f97316}
+.ringkas b{display:block;font-size:26px}.ringkas small{font-size:12px}
+#hasil{display:grid;gap:12px;margin-top:14px;max-width:760px}
+.kartu{background:#fff;color:#111;border-radius:14px;padding:15px;cursor:pointer;display:flex;gap:14px;align-items:center;line-height:1.55}
+.kartu img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top}
+.news{padding:30px 18px}
+.news h2{font-size:38px;line-height:1.1;border-left:6px solid #ff7a00;padding-left:12px}
+.news h2 span{color:#ff7a00;display:block}
+.filter{display:flex;gap:10px;overflow-x:auto;margin:22px 0 8px;padding-bottom:6px}
+.filter button{flex:0 0 auto;width:auto;max-width:none;white-space:nowrap;background:#1d1d1d;color:#fff;border:1px solid #555;border-radius:30px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.filter button.aktif{background:#ff7a00;color:#111;border-color:#ff7a00}
+.jumlah{color:#aaa;margin:10px 0 16px}
+.artikel{background:#101010;border:1px solid #333;border-radius:16px;padding:12px;display:flex;gap:15px;margin-bottom:16px;cursor:pointer}
+.poster{width:42%;max-width:230px;min-height:170px;border-radius:12px;object-fit:contain;background:#0a2d4d}
+.tag{display:inline-block;background:#3a2105;color:#ff9a3d;border:1px solid #7a4a12;font-weight:bold;padding:5px 11px;border-radius:20px;font-size:13px;margin-bottom:9px}
+.artikel h3{font-size:22px;line-height:1.28}.artikel p{color:#bbb;margin-top:9px;line-height:1.5}
+.meta{color:#999;font-size:14px;margin-top:11px;line-height:1.7}
+.baca{color:#ff7a00;font-weight:bold;margin-top:10px}
+#peta{max-width:860px;margin:auto;height:540px;border-radius:16px;z-index:1}
+.label-kec{background:transparent;border:0;box-shadow:none;font-weight:bold;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff}.label-kec:before{display:none}
+.pin{background:#ff7a00;color:#111;font-weight:bold;border:2px solid #fff;border-radius:50%;width:34px;height:34px;line-height:30px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pin.kosong{margin:5px auto;background:#666;color:#fff;width:24px;height:24px;line-height:20px;font-size:12px}
+.leaflet-popup-content{color:#111;line-height:1.6}
+.leaflet-popup-content a{color:#e65100;font-weight:bold;cursor:pointer}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#050505;display:grid;grid-template-columns:repeat(6,1fr);z-index:20;border-top:1px solid #333}
+.bottom button{background:none;border:0;color:#ccc;padding:9px 2px;font-size:13px;cursor:pointer;line-height:1.35}
+.bottom button b{display:block;font-size:21px}.bottom button.aktif{color:#ff7a00;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:30;padding:16px;overflow:auto}
+.isi{background:#fff;color:#111;max-width:700px;margin:24px auto;border-radius:16px;padding:23px;line-height:1.65}
+.tutup{float:right;background:#111;color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+.foto-wasit{height:380px;background:#e8eef5;border-radius:14px;overflow:hidden;margin-bottom:18px}
+.foto-wasit img{width:100%;height:100%;object-fit:contain;object-position:top}
+.bagikan{margin-top:24px;border-top:1px solid #ddd;padding-top:18px}
+.tombol{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tombol a,.tombol button{border:0;border-radius:30px;padding:12px 18px;font-weight:bold;cursor:pointer;text-decoration:none;color:#fff}
+.wa{background:#25d366;color:#111!important}.fb{background:#1877f2}.tg{background:#229ed9}.salin{background:#111}
+@media(max-width:560px){.hero h1{font-size:42px}.artikel h3{font-size:19px}.poster{min-height:150px}nav a{margin-left:12px}}
+.kartuJadwal{background:#1c1c1c;border:1px solid #333;border-radius:14px;padding:16px;margin:12px 0}
+.kartuJadwal p{margin:12px 0;line-height:1.6}.kartuJadwal b{color:#ff7a00}
+.kartuJadwal p+p{border-top:1px solid #2c2c2c;padding-top:12px}
+.kartuJadwal h3{font-size:19px;margin:0;text-transform:uppercase;background:#fff;color:#111;padding:10px 12px;border-radius:8px}
+footer{background:#050505;text-align:center;padding:28px 18px;line-height:1.7}
+.inisial{width:64px;height:64px;flex:none;border-radius:50%;background:#ff7a00;color:#111;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold}
+.modeWasit h1,.modeWasit .garis,.modeWasit .hero>p{display:none}
+header nav{display:none}
+</style></head><body>
+<header><div class="logo"><div class="bola">🏐</div>
+<div><b>KORPS WASIT <span>BOLA VOLI</span></b><small>PBVSI • Kab. Banyumas</small></div></div>
+<nav><a class="aktif" href="#beranda">Beranda</a><a href="#news">News</a></nav></header>
+
+<section class="hero" id="beranda">
+<h1>Korps Wasit<br>Bola Voli<br><span>Banyumas</span></h1><div class="garis"></div>
+<p>Membangun Perwasitan Bola Voli yang Profesional, Jujur, dan Berintegritas.</p>
+<div class="cari"><input id="nama" placeholder="Ketik Nama Wasit... contoh: Kholid" onkeydown="if(event.key=='Enter')cariWasit()">
+<button onclick="cariWasit()">🔍 Cari Wasit</button></div>
+<p class="info">Ketik nama wasit untuk melihat profilnya.</p>
+<div class="ringkas" id="ringkasWasit" style="display:none"></div>
+<div id="hasil"></div></section>
+
+<section class="news" id="jadwal"><h2>JADWAL <span>PENUGASAN</span></h2>
+<div id="daftarJadwal"><p class="jumlah">Memuat jadwal...</p></div></section>
+
+<section class="news" id="news">
+<h2>VOLLEYBALL <span>NEWS</span></h2>
+<div class="filter">
+<button class="aktif" onclick="filterBerita('Semua',this)">Semua</button>
+<button onclick="filterBerita('Banyumas',this)">🏆 Banyumas</button>
+<button onclick="filterBerita('Peraturan',this)">📖 Peraturan</button>
+<button onclick="filterBerita('Nasional',this)">🇮🇩 Nasional</button></div>
+<p class="jumlah" id="jumlah"></p><div id="daftar"></div></section>
+
+<section class="news" id="petaSection" style="display:none">
+<h2>PETA PERSEBARAN <span>WASIT</span></h2>
+<p class="jumlah">Klik titik kecamatan untuk melihat nama wasitnya.</p>
+<div id="peta"></div></section>
+
+<section class="news" id="organisasiSection" style="display:none"><h2>STRUKTUR <span>ORGANISASI</span></h2>
+<div id="daftarOrganisasi"><p class="jumlah">Memuat pengurus...</p></div></section>
+
+<footer><b>KORPS WASIT BOLA VOLI BANYUMAS</b><p>PBVSI • Kab. Banyumas</p>
+<p style="color:#ff7a00;font-style:italic">Profesional, Jujur, dan Berintegritas.</p>
+<small>© 2026 Korps Wasit Bola Voli Banyumas</small></footer>
+
+<nav class="bottom">
+<button class="aktif" onclick="pindah(this,'beranda')"><b>🏠</b>Beranda</button>
+<button onclick="pindah(this,'news')"><b>📰</b>News</button>
+<button onclick="pindah(this,'wasit')"><b>👥</b>Wasit</button>
+<button onclick="pindah(this,'petaSection');setTimeout(()=>{petaMap.invalidateSize();petaMap.setView([-7.47,109.18],11)},400)"><b>🗺️</b>Peta</button>
+<button onclick="pindah(this,'organisasiSection')"><b>👥</b>Organisasi</button>
+<button onclick="tentang()"><b>ℹ️</b>Tentang</button></nav>
+
+<div class="modal" id="modal"><div class="isi">
+<button class="tutup" onclick="tutup()">×</button><div id="isiModal"></div></div></div>
+
+<script>
+const ID_SHEET='1arFGneerCkOB-jYsWC-sMU_oYmh57UzSaVGFSpB2Vh4';
+function ambilSheet(namaTab,fungsi){
+ let s=document.createElement('script');
+ s.src='https://docs.google.com/spreadsheets/d/'+ID_SHEET+'/gviz/tq?tqx=out:json;responseHandler:'+fungsi+'&sheet='+encodeURIComponent(namaTab);
+ document.body.appendChild(s);
+}
+function barisSheet(j){
+ return j.table.rows.map(row=>(row.c||[]).map(x=>x?String(x.f||x.v||''):''));
+}
+function fotoDrive(link,ukuran){
+ let id=((link||'').match(/[-\w]{25,}/)||[])[0];
+ return id?'https://drive.google.com/thumbnail?id='+id+'&sz=w'+(ukuran||600):(link||'');
+}
+let wasit=[];
+function prosesWasit(j){
+ wasit=barisSheet(j).map(c=>({
+  nama:c[1]||'',jenis_kelamin:c[2]||'',alamat:c[3]||'',kecamatan:c[4]||'',
+  lisensi:c[5]||'',tahun_lisensi:c[6]||'',foto:fotoDrive(c[7],600)
+ })).filter(w=>w.nama);
+ hitungWasit();
+ if(window.gambarPeta)gambarPeta();
+}
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')} let berita=[];
+function prosesBerita(j){
+ berita=barisSheet(j).map(c=>({
+  tgl:c[0]||'',judul:c[1]||'',isi:c[2]||'',
+  poster:fotoDrive(c[3],800)||'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=600',
+  kat:c[4]||'Banyumas',
+  ringkas:(c[2]||'').slice(0,130)+((c[2]||'').length>130?'...':'')
+ })).filter(b=>b.judul).reverse();
+ tampilBerita(katAktif);
+ let h=location.hash.match(/berita-(.+)/);
+ if(h){let i=berita.findIndex(b=>slug(b.judul)==h[1]);if(i>=0)baca(i)}
+}
+function prosesJadwal(j){
+ let grup={};
+ barisSheet(j).forEach(c=>{
+  if(!c[0]||c[0].toLowerCase()=='turnamen')return;
+  let kunci=c[0]+'|'+(c[1]||'');
+  if(!grup[kunci])grup[kunci]={turnamen:c[0],lokasi:c[1]||'',baris:[]};
+  grup[kunci].baris.push({tanggal:c[2]||'',jam:c[3]||'',wasit:c[4]||''});
+ });
+ let daftar=Object.values(grup);
+ document.getElementById('daftarJadwal').innerHTML=daftar.length?daftar.map(g=>
+  `<div class="kartuJadwal"><h3>${g.turnamen}</h3>`+
+  (g.lokasi?`<p>📍 ${g.lokasi}</p>`:'')+
+  g.baris.map(b=>`<p><b>${b.tanggal}</b>${b.jam?' • '+b.jam:''}<br>👥 ${b.wasit}</p>`).join('')+
+  `</div>`).join(''):'<p class="jumlah">Belum ada jadwal penugasan.</p>';
+}
+function prosesOrganisasi(j){
+ let rows=barisSheet(j).map(c=>({jabatan:c[0]||'',nama:c[1]||''})).filter(x=>x.jabatan&&x.jabatan.toLowerCase()!='jabatan');
+ document.getElementById('daftarOrganisasi').innerHTML=rows.length?rows.map(x=>
+  `<div class="kartuJadwal"><p style="color:#ff7a00;font-weight:bold;margin:0">${x.jabatan}</p><h3 style="background:none;color:#fff;padding:6px 0 0;text-transform:none">${x.nama}</h3></div>`
+ ).join(''):'<p class="jumlah">Belum ada data pengurus.</p>';
+}
+let katAktif='Semua';
+function angka(k){return +(localStorage.getItem(k)||0)}
+function naik(k){let n=angka(k)+1;localStorage.setItem(k,n);if(k.startsWith('bagikan-berita-'))tampilBerita(katAktif);let e=document.getElementById('jmlBagikan');if(e)e.textContent=n;return n}
+function inisial(n){return n.split(',')[0].trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()}
+function kartuWasit(w){let i=wasit.indexOf(w);return `<div class="kartu" onclick="profil(${i})">${w.foto?`<img src="${w.foto}" onerror="this.outerHTML='<div class=inisial>${inisial(w.nama)}</div>'">`:`<div class="inisial">${inisial(w.nama)}</div>`}<div><b>${w.nama}</b><br>🏅 ${w.lisensi}<br><small>Klik untuk lihat profil</small></div></div>`}
+function hitungWasit(){
+ let k=[['Total Wasit',wasit.length],['Daerah',0],['Nasional C',0],['Nasional B',0],['Nasional A',0],['Internasional',0]];
+ wasit.forEach(w=>{let l=w.lisensi.toLowerCase();
+  if(l.includes('daerah'))k[1][1]++;else if(l.includes('internasional'))k[5][1]++;
+  else if(l.includes(' c'))k[2][1]++;else if(l.includes(' b'))k[3][1]++;else if(l.includes(' a'))k[4][1]++});
+ document.getElementById('ringkasWasit').innerHTML=k.map(x=>`<div onclick="tampilWasit('${x[0]}')"><b>${x[1]}</b><small>${x[0]}</small></div>`).join('');
+}
+function tampilWasit(kat){let list=kat=='Total Wasit'?wasit:wasit.filter(w=>w.lisensi==kat);
+ document.getElementById('hasil').innerHTML=list.length?list.map(kartuWasit).join(''):'<p>Belum ada wasit '+kat+'.</p>';}
+function cariWasit(){let q=document.getElementById('nama').value.trim().toLowerCase();
+ let hasil=wasit.filter(w=>w.nama.toLowerCase().includes(q));
+ document.getElementById('hasil').innerHTML=q&&hasil.length?hasil.map(kartuWasit).join(''):(q?'<p>Nama wasit tidak ditemukan.</p>':'');}
+function bagikan(judul,path){let url=path?location.origin+path:location.href,teks=encodeURIComponent(judul+'\n'+url),u=encodeURIComponent(url);
+ return `<div class="bagikan"><b>Bagikan:</b><div class="tombol">
+ <a class="wa" target="_blank" href="https://wa.me/?text=${teks}">WhatsApp</a>
+ <a class="fb" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
+ <a class="tg" target="_blank" href="https://t.me/share/url?url=${u}&text=${encodeURIComponent(judul)}">Telegram</a>
+ <button class="salin" onclick="navigator.clipboard.writeText('${url}');alert('Link tersalin')">Salin Link</button></div></div>`;}
+function buka(html){document.getElementById('isiModal').innerHTML=html;document.getElementById('modal').style.display='block'}
+function tutup(){document.getElementById('modal').style.display='none'}
+function profil(i){let w=wasit[i],lihat=naik('lihat-wasit-'+i);
+ buka(`${w.foto?`<div class="foto-wasit"><img src="${w.foto}"></div>`:`<div class="inisial" style="width:100%;height:220px;border-radius:14px;font-size:80px;margin-bottom:18px">${inisial(w.nama)}</div>`}
+ <h2>${w.nama}</h2><br>
+ <p><b>Jenis Kelamin:</b> ${w.jenis_kelamin}<br><b>Alamat:</b> ${w.alamat}<br>
+ <b>Kecamatan:</b> ${w.kecamatan||'-'}<br>
+ <b>Lisensi:</b> ${w.lisensi}<br><b>Tahun Lisensi:</b> ${w.tahun_lisensi}</p>`);}
+function tampilBerita(kat){katAktif=kat;let list=(kat=='Semua'?berita:berita.filter(b=>b.kat==kat)).slice(0,20);
+ document.getElementById('jumlah').textContent=list.length+' berita';
+ document.getElementById('daftar').innerHTML=list.length?list.map(b=>{let i=berita.indexOf(b);
+  return `<article class="artikel" onclick="baca(${i})"><img class="poster" src="${b.poster}"><div>
+  <span class="tag">${b.kat}</span><h3>${b.judul}</h3><p>${b.ringkas}</p>
+  <div class="meta">📅 ${b.tgl}</div> </div>
+  <div class="baca">Baca Selengkapnya ›</div></div></article>`;}).join(''):'<p>Belum ada berita di kategori ini.</p>';}
+function filterBerita(kat,btn){document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('aktif'));
+ btn.classList.add('aktif');tampilBerita(kat);}
+function baca(i){let b=berita[i];location.hash='berita-'+slug(b.judul);tampilBerita(katAktif);
+ buka(`<img src="${b.poster}" style="width:100%;border-radius:12px;margin-bottom:16px">
+ <span class="tag">${b.kat}</span><h2>${b.judul}</h2>
+ <p>📅 ${b.tgl}</p><br><p>${b.isi.replace(/\n/g,'<br>')}</p>
+ <div onclick="naik('bagikan-berita-'+${i})">${bagikan(b.judul,'/b/'+slug(b.judul))}</div>`);}
+function pindah(btn,id){
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('aktif'));
+ btn.classList.add('aktif');
+ document.body.className=id=='wasit'?'modeWasit':'';
+ ringkasWasit.style.display=id=='wasit'?'grid':'none';
+ hasil.innerHTML='';nama.value='';
+ beranda.style.display=(id=='beranda'||id=='wasit')?'block':'none';
+ petaSection.style.display=id=='petaSection'?'block':'none';
+ organisasiSection.style.display=id=='organisasiSection'?'block':'none';
+ news.style.display=(id=='beranda'||id=='news')?'block':'none';
+ jadwal.style.display=id=='beranda'?'block':'none';
+ if(id=='wasit')document.getElementById('nama').focus();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function tentang(){buka(`<h2>Tentang</h2><br><p>Korps Wasit Bola Voli Banyumas.<br>Membangun Perwasitan Bola Voli yang Profesional, Jujur, dan Berintegritas.</p>`);}
+hitungWasit();tampilBerita('Semua');
+ambilSheet('Jawaban Formulir 1','prosesWasit');
+ambilSheet('Berita','prosesBerita');
+ambilSheet('Jadwal','prosesJadwal');
+ambilSheet('Organisasi','prosesOrganisasi');
+</script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const kec={Lumbir:[-7.44,108.94],Wangon:[-7.466,109.04],Jatilawang:[-7.55,109.13],Rawalo:[-7.52,109.20],Kebasen:[-7.53,109.27],Kemranjen:[-7.56,109.32],Sumpiuh:[-7.60,109.36],Tambak:[-7.62,109.41],Somagede:[-7.51,109.31],Kalibagor:[-7.462,109.285],Banyumas:[-7.516,109.294],Patikraja:[-7.47,109.22],Purwojati:[-7.48,109.11],Ajibarang:[-7.406,109.077],Gumelar:[-7.36,109.02],Pekuncen:[-7.36,109.12],Cilongok:[-7.39,109.17],Karanglewas:[-7.41,109.20],Kedungbanteng:[-7.36,109.24],Baturaden:[-7.31,109.23],Sumbang:[-7.34,109.27],Kembaran:[-7.40,109.29],Sokaraja:[-7.453,109.29],'Purwokerto Selatan':[-7.43,109.24],'Purwokerto Barat':[-7.42,109.22],'Purwokerto Timur':[-7.42,109.25],'Purwokerto Utara':[-7.40,109.24]};
+const petaMap=L.map('peta',{zoomSnap:.25}).setView([-7.47,109.18],11);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri'}).addTo(petaMap);
+const batas=[[-7.24,109.05],[-7.28,109.18],[-7.30,109.26],[-7.35,109.34],[-7.42,109.38],[-7.50,109.43],[-7.60,109.44],[-7.68,109.40],[-7.66,109.30],[-7.58,109.24],[-7.56,109.15],[-7.52,109.05],[-7.48,108.92],[-7.40,108.90],[-7.32,108.98]];
+L.polygon(batas,{fill:false,color:'#ff7a00',weight:3}).addTo(petaMap);
+let lapisPin=null;
+function gambarPeta(){
+ if(lapisPin)lapisPin.remove();
+ lapisPin=L.layerGroup().addTo(petaMap);
+ Object.keys(kec).forEach(namaKec=>{
+  let list=wasit.filter(w=>w.kecamatan==namaKec);
+  let ikon=L.divIcon({className:'',html:`<div class="pin ${list.length?'':'kosong'}">${list.length}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
+  let isi=`<b>${namaKec}</b><br>${list.length} wasit`+(list.length?'<br>'+list.map(w=>`<a onclick="profil(${wasit.indexOf(w)})">${w.nama}</a> (${w.lisensi})`).join('<br>'):'');
+  L.marker(kec[namaKec],{icon:ikon}).addTo(lapisPin).bindPopup(isi).bindTooltip(namaKec,{permanent:true,direction:'right',offset:[5,0],className:'label-kec'});
+ });
+}
+window.gambarPeta=gambarPeta;
+gambarPeta();
+</script></body></html>
