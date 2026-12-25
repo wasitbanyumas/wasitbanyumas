@@ -1,1 +1,1 @@
-/b/*  /.netlify/functions/b?slug=:splat  200
+/b/*  /.netlify/functions/b/:splat  200
